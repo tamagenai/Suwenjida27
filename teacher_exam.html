@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>先生用・小テスト自動作成ツール｜速問即答中国語（全13課）</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #0b5d57;
+      --accent: #4f46e5;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --border: #d7e2ec;
+      --text: #152232;
+      --sub: #4c6075;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { font-weight: 900; font-size: 1.05rem; color: var(--primary-dark); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-link {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .pill-link:hover { border-color: var(--primary); color: var(--primary); }
+
+    .layout {
+      max-width: 1180px;
+      margin: 18px auto 60px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 35, 55, 0.05);
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 1rem; color: var(--primary-dark); }
+
+    .lesson-checks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .lesson-chk {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .count-grid {
+      display: grid;
+      grid-template-columns: 1fr 74px;
+      gap: 8px 10px;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid #c3d2df;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #c3d2df;
+      background: #fff;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; border-radius: 7px; }
+
+    .action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+    /* Exam Preview Paper */
+    .paper {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 6px 22px rgba(15, 35, 55, 0.07);
+    }
+    .paper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #152232;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .paper-title { font-size: 1.35rem; font-weight: 900; margin: 0; }
+    .paper-meta { font-size: 0.84rem; color: var(--sub); }
+    .student-box {
+      display: flex;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1.5px solid #152232;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .sec-block { margin-bottom: 22px; }
+    .sec-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      margin: 0 0 10px;
+      padding: 5px 10px;
+      background: #eef6f5;
+      border-left: 4px solid var(--primary);
+    }
+    .word-bank-box {
+      border: 1.5px dashed #64748b;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 0.96rem;
+      background: #f8fafc;
+    }
+    .q-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 6px;
+      border-bottom: 1px dotted #d7e2ec;
+    }
+    .q-body { flex: 1; }
+    .q-zh {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .q-sub { font-size: 0.86rem; color: var(--sub); margin-top: 2px; }
+    .q-blank-line {
+      margin-top: 8px;
+      border-bottom: 1px solid #94a3b8;
+      height: 20px;
+      max-width: 440px;
+    }
+    .q-ans {
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+    .hide-answers .q-ans { display: none; }
+    .q-tools { display: flex; gap: 4px; flex-shrink: 0; }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .sidebar-panel, .q-tools, .no-print { display: none !important; }
+      .layout { display: block; margin: 0; padding: 0; max-width: none; }
+      .paper { border: none; box-shadow: none; padding: 0; }
+      .sec-title { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">👩‍🏫 速問即答中国語 — 先生用・小テスト自動作成ツール（全13課）</div>
+    <div class="nav-links">
+      <a href="index.html" class="pill-link">⚡ 学習アプリに戻る</a>
+      <a href="manual.html?for=teacher" class="pill-link">📘 先生向けマニュアル</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Sidebar Controls -->
+    <aside class="panel sidebar-panel">
+      <h2>1. 出題範囲（第1課〜第13課）</h2>
+      <div class="quick-row">
+        <button type="button" class="btn btn-sm" id="chk-all">全13課</button>
+        <button type="button" class="btn btn-sm" id="chk-first">前半 1〜7課</button>
+        <button type="button" class="btn btn-sm" id="chk-second">後半 8〜13課</button>
+        <button type="button" class="btn btn-sm" id="chk-none">全解除</button>
+      </div>
+      <div id="lesson-checks" class="lesson-checks"></div>
+
+      <h2 style="margin-top:14px;">2. テスト基本情報</h2>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">テストタイトル</label>
+        <input type="text" id="exam-title" value="速問即答中国語 確認小テスト" />
+      </div>
+
+      <h2>3. 大問ごとの問題数</h2>
+      <div class="count-grid">
+        <label for="cnt-v-zh">Ⅰ. 単語（中→日）</label>
+        <input id="cnt-v-zh" type="number" min="0" max="20" value="5" />
+
+        <label for="cnt-v-ja">Ⅱ. 単語（日→中）</label>
+        <input id="cnt-v-ja" type="number" min="0" max="20" value="5" />
+
+        <label for="cnt-sub">Ⅲ. 置き換え即答（Bを書く）</label>
+        <input id="cnt-sub" type="number" min="0" max="15" value="4" />
+
+        <label for="cnt-blank">Ⅳ. 重要語句 穴埋め</label>
+        <input id="cnt-blank" type="number" min="0" max="15" value="4" />
+
+        <label for="cnt-trans">Ⅴ. 本文会話 和訳</label>
+        <input id="cnt-trans" type="number" min="0" max="15" value="3" />
+      </div>
+
+      <label style="display:flex;align-items:center;gap:6px;font-size:0.86rem;font-weight:700;cursor:pointer;">
+        <input type="checkbox" id="chk-show-ans" checked /> プレビューに赤字解答を表示
+      </label>
+
+      <div class="action-stack">
+        <button type="button" class="btn btn-primary" id="btn-generate">🎲 小テストを自動作成 / シャッフル</button>
+        <button type="button" class="btn" id="btn-print-student">🖨️ 学生用（解答なし）を印刷 / PDF</button>
+        <button type="button" class="btn" id="btn-print-key">🖨️ 先生用（解答あり）を印刷 / PDF</button>
+        <button type="button" class="btn btn-accent" id="btn-export-word">📝 Word (.doc) でダウンロード</button>
+      </div>
+    </aside>
+
+    <!-- Right Preview Paper -->
+    <section class="paper" id="exam-paper">
+      <div style="text-align:center;color:var(--sub);padding:40px 10px;">読み込み中…</div>
+    </section>
+  </main>
+
+  <script src="js/data_part1.js?v=1"></script>
+  <script src="js/data_part2.js?v=1"></script>
+  <script src="js/exam_builder.js?v=1"></script>
+</body>
+</html>

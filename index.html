@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>速問即答中国語 学習＆ペア採点アプリ（第1課〜第13課）</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark"><img id="brand-panda-img" src="assets/panda_01.jpg" alt="パンダマスコット" /></div>
+        <div>
+          <div class="brand-title">速問即答中国語</div>
+          <div class="brand-sub">色分け置き換えボード＆ペア採点バトル（全13課）</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="speed-group" role="group" aria-label="読み上げ速度">
+          <button type="button" class="speed-btn" data-rate="0.75">0.75x</button>
+          <button type="button" class="speed-btn active" data-rate="1.0">1.0x</button>
+          <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+        </div>
+        <button type="button" id="btn-stop-audio" class="tool-pill tool-pill-danger" title="音声を停止">■ 停止</button>
+        <button type="button" id="btn-projector" class="tool-pill" title="教室プロジェクター用の大文字表示に切替">📺 大文字投影</button>
+        <a href="manual.html" class="tool-pill" title="学生・先生向け使い方ガイド">📘 使い方</a>
+        <a href="teacher_exam.html" class="tool-pill" title="先生用小テスト自動作成＆印刷">👩‍🏫 先生用テスト</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 13-Lesson Selector -->
+    <section class="lesson-strip-wrap" aria-label="課の選択">
+      <div class="lesson-strip-head">
+        <span>📚 課を選ぶ（第1課〜第13課・URL <code>?lesson=1</code>〜<code>13</code> 指定対応）</span>
+        <span id="overall-progress-badge">🏆 ペア採点記録：0件</span>
+      </div>
+      <div id="lesson-strip" class="lesson-strip"></div>
+    </section>
+
+    <!-- Lesson Hero -->
+    <section id="lesson-hero" class="lesson-hero"></section>
+
+    <!-- 6 Main Tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="学習モード">
+      <button type="button" class="tab-btn" role="tab" data-tab="drills" aria-selected="true">⚡ 置き換えボード</button>
+      <button type="button" class="tab-btn tab-battle" role="tab" data-tab="battle" aria-selected="false">🏆 ペア採点バトル</button>
+      <button type="button" class="tab-btn tab-pictures" role="tab" data-tab="pictures" aria-selected="false">🖼️ 授業で見せる絵</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="dialogue" aria-selected="false">📖 本文会話・発音</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="grammar" aria-selected="false">📘 語法ポイント</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="vocab" aria-selected="false">🃏 単語カード・テスト</button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <section id="panel-drills" class="tab-panel" role="tabpanel"></section>
+    <section id="panel-battle" class="tab-panel hidden" role="tabpanel"></section>
+    <section id="panel-pictures" class="tab-panel hidden" role="tabpanel"></section>
+    <section id="panel-dialogue" class="tab-panel hidden" role="tabpanel"></section>
+    <section id="panel-grammar" class="tab-panel hidden" role="tabpanel"></section>
+    <section id="panel-vocab" class="tab-panel hidden" role="tabpanel"></section>
+
+    <footer class="footer-bar">
+      <span>『速問即答中国語』（第1課〜第13課）視覚化＆ペア採点Webアプリ — ブラウザ完結（サーバー不要）</span>
+      <div>
+        <a href="manual.html">学生・先生向け使い方マニュアル</a> ｜
+        <a href="teacher_exam.html">先生用・小テスト自動作成ツール</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/voice.js?v=1"></script>
+  <script src="js/data_part1.js?v=1"></script>
+  <script src="js/data_part2.js?v=1"></script>
+  <script src="js/vocab_svgs.js?v=1"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>

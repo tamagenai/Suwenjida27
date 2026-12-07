@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用手引きマニュアル｜速問即答中国語アプリ</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --accent: #4f46e5;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --border: #d7e2ec;
+      --text: #152232;
+      --sub: #4c6075;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { font-weight: 900; font-size: 1.05rem; color: var(--primary); }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .wrap {
+      max-width: 920px;
+      margin: 22px auto 60px;
+      padding: 0 18px;
+    }
+    .role-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .role-tab {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--sub);
+      cursor: pointer;
+    }
+    .role-tab[aria-selected="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .role-tab.teacher[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 35, 55, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid #e2ecea;
+      padding-bottom: 6px;
+    }
+    .card h3 { margin: 14px 0 6px; font-size: 0.98rem; color: var(--text); }
+    .step-list { padding-left: 20px; margin: 8px 0; }
+    .step-list li { margin-bottom: 6px; }
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    .rubric-table th, .rubric-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .rubric-table th { background: #eef6f5; }
+    .tip {
+      background: #f0fdfa;
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin: 10px 0;
+    }
+    .hidden { display: none; }
+    @media print {
+      .topbar, .role-tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📘 『速問即答中国語』使用手引きマニュアル（全13課）</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ このページを印刷 / PDF保存</button>
+      <a href="index.html" class="btn">⚡ アプリへ戻る</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="role-tabs" role="tablist">
+      <button type="button" class="role-tab" id="tab-student" role="tab" aria-selected="true">🎓 学生向けガイド</button>
+      <button type="button" class="role-tab teacher" id="tab-teacher" role="tab" aria-selected="false">👩‍🏫 先生向けガイド（授業進行・採点・テスト作成）</button>
+    </div>
+
+    <!-- Student Manual -->
+    <div id="sec-student">
+      <div class="card">
+        <h2>1. このアプリでできること（紙版より見やすい3つの工夫）</h2>
+        <ul class="step-list">
+          <li><strong>色分け置き換えボード（⚡）</strong>：紙版のモノクロで細かかった「ア・イ・ウ・エ…」を、<strong>最大8色のカラーチップ</strong>で整理しました。文中の色付き単語をタップするだけで、その場で入れ替え＆中国語音声が聞けます。</li>
+          <li><strong>ペア採点バトル（🏆）</strong>：友だちとスマホ・PCを1台見ながら、<strong>タイマー付きでゲーム感覚の即答練習＆ワンタップ採点</strong>ができます。</li>
+          <li><strong>本文会話・語法・単語（📖📘🃏）</strong>：ピンイン表示切替、3段階スピーキング、単語4択テストまで全13課すべて収録しています。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. 授業中・自習のおすすめステップ（1課あたり10分）</h2>
+        <ol class="step-list">
+          <li>上の課ボタン（<strong>第1課〜第13課</strong>）から今日の課を選びます。</li>
+          <li><strong>⚡ 置き換えボード</strong>で、色付き語句をタップしながら <code>🔊 A・B連続</code> を聞いて声に出します。</li>
+          <li>慣れてきたら <code>🙈 Bの答えを隠す（即答練習）</code> をONにして、お題チップだけを見て即答します。</li>
+          <li>ペアを組んだら <strong>🏆 ペア採点バトル</strong>へ！A役とB役を交代しながらハイスコア（ランクS：90点以上）を目指します。</li>
+          <li>終了画面の <code>📤 採点結果をコピー（LMS提出用）</code> を押し、先生の指定する提出欄（Classroom / Teams / Moodle等）に貼り付けます。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>3. ペア採点のルール（4段階ワンタップ）</h2>
+        <table class="rubric-table">
+          <thead><tr><th>ボタン</th><th>点数</th><th>目安</th></tr></thead>
+          <tbody>
+            <tr><td>🌟 ◎ 即答！</td><td><strong>3点</strong></td><td>制限時間内に詰まらず自然に言えた</td></tr>
+            <tr><td>👍 ○ 言えた</td><td><strong>2点</strong></td><td>少し考えたがヒントなしで正しく言えた</td></tr>
+            <tr><td>💡 △ ヒントあり</td><td><strong>1点</strong></td><td>ヒントや言い直しで何とか言えた</td></tr>
+            <tr><td>🔁 ✕ 要復習</td><td><strong>0点</strong></td><td>言えなかった（終了後に「苦手だけリベンジ」で再挑戦！）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Teacher Manual -->
+    <div id="sec-teacher" class="hidden">
+      <div class="card">
+        <h2>1. 先生用ブックマークURLと学生への配布方法</h2>
+        <ul class="step-list">
+          <li><strong>学生に配るURL</strong>：<code>https://（先生のGitHubユーザー名）.github.io/（リポジトリ名）/</code>（特定の課を直接開かせたいときは <code>?lesson=3</code> のように指定可能）</li>
+          <li><strong>先生がブックマークするURL</strong>：
+            <ul>
+              <li>小テスト自動作成ツール：<code>.../teacher_exam.html</code></li>
+              <li>先生向けマニュアル：<code>.../manual.html?for=teacher</code></li>
+            </ul>
+          </li>
+          <li><strong>プロジェクター投影</strong>：上部バーの <code>📺 大文字投影</code> を押すと、教室後ろの席からも色分けスロットがくっきり見えます。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. 置き換え練習を「楽しく・採点しやすく」する授業運用モデル</h2>
+        <h3>おすすめの15分ペアワーク進行</h3>
+        <ol class="step-list">
+          <li><strong>全体導入（3分）</strong>：先生が <code>📺 大文字投影</code> ＋ <code>⚡ 置き換えボード</code> の <code>🎰 全文まとめてシャッフル</code> を使い、クラス全体で2〜3問コーラス練習します。</li>
+          <li><strong>ペア採点バトル 第1戦（5分）</strong>：2人1組で1台（または各自）の端末を開き、<strong>A役が画面を見ながら速問＆採点、B役がお題チップを見て8秒以内に即答</strong>（6問設定で約3分）。</li>
+          <li><strong>役交代して第2戦（5分）</strong>：終了画面の <code>🔄 A・B役を交代してもう1戦！</code> をタップ。名前が自動入替され、即座に第2戦が始まります。</li>
+          <li><strong>成績回収（2分）</strong>：
+            <ul>
+              <li><strong>LMS回収方式（大人数クラス向け）</strong>：学生が <code>📤 採点結果をコピー（LMS提出用）</code> を押し、Classroom / Moodle / Teamsのフォームに貼り付け提出。</li>
+              <li><strong>先生端末CSV集計方式（口頭試問向け）</strong>：先生のタブレットで学生を1人ずつ6問採点すると履歴が自動蓄積され、最後に <code>📥 CSVダウンロード（Excel対応）</code> で全員分の素点・100点換算・ランク・内訳が一括出力されます。</li>
+            </ul>
+          </li>
+        </ol>
+        <div class="tip">
+          <strong>採点負荷を下げるポイント：</strong> 「◎3点 / ○2点 / △1点 / ✕0点」の4ボタン制にすることで、学生同士の相互採点でも基準がブレず、100点換算＆S/A/B/Cランクが自動計算されます。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. 小テスト自動作成ツール（teacher_exam.html）の使い方</h2>
+        <ol class="step-list">
+          <li>第1課〜第13課からテスト範囲をチェック（前半・後半の一括選択も可能）。</li>
+          <li>「Ⅰ. 単語（中→日）」「Ⅱ. 単語（日→中）」「Ⅲ. 置き換え即答（Bを書く）」「Ⅳ. 穴埋め」「Ⅴ. 本文和訳」の問題数を指定し、<code>🎲 小テストを自動作成</code> をクリック。</li>
+          <li>気になる問題だけ <code>🎲 差替</code>・<code>✏️ 編集</code>・<code>🗑 削除</code> で微調整。</li>
+          <li>そのまま <code>🖨️ 学生用印刷 / PDF</code>・<code>🖨️ 解答印刷</code> または <code>📝 Word (.doc) ダウンロード</code> で配布プリントが完成します。</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tabStu = document.getElementById("tab-student");
+      const tabTch = document.getElementById("tab-teacher");
+      const secStu = document.getElementById("sec-student");
+      const secTch = document.getElementById("sec-teacher");
+
+      function show(role) {
+        const isT = role === "teacher";
+        tabStu.setAttribute("aria-selected", isT ? "false" : "true");
+        tabTch.setAttribute("aria-selected", isT ? "true" : "false");
+        secStu.classList.toggle("hidden", isT);
+        secTch.classList.toggle("hidden", !isT);
+      }
+
+      tabStu.addEventListener("click", () => show("student"));
+      tabTch.addEventListener("click", () => show("teacher"));
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("for") === "teacher") show("teacher");
+    })();
+  </script>
+</body>
+</html>
