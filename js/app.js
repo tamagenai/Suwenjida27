@@ -42,7 +42,8 @@
 
     // Tab 3: Classroom Picture Cards (授業で見せる絵)
     pictures: {
-      limit: "6", // "4" | "6" | "all"
+      limit: "1", // "1" | "2" | "4" | "6" | "all"
+      pageIdx: 0,
       posFilter: "all", // "all" | "adv" | "verb" | "other"
       order: null, // array of vocab indices for current lesson
       revealed: new Set(),
@@ -1262,12 +1263,29 @@
     }
 
     const totalMatching = items.length;
-    const shownItems =
-      pic.limit === "all" ? items : items.slice(0, Number(pic.limit) || 6);
+    const isSingle = pic.limit === "1";
+    const isPair = pic.limit === "2";
+    const isPaged = isSingle || isPair;
+
+    let shownItems = items;
+    let rangeText = "";
+    if (isPaged && totalMatching > 0) {
+      const pageSize = Number(pic.limit);
+      const totalPages = Math.ceil(totalMatching / pageSize);
+      pic.pageIdx = ((pic.pageIdx % totalPages) + totalPages) % totalPages;
+      const start = pic.pageIdx * pageSize;
+      shownItems = items.slice(start, start + pageSize);
+      const dispStart = start + 1;
+      const dispEnd = Math.min(totalMatching, start + shownItems.length);
+      rangeText = dispStart === dispEnd ? `${dispStart} / ${totalMatching}` : `${dispStart}〜${dispEnd} / ${totalMatching}`;
+    } else if (pic.limit !== "all") {
+      shownItems = items.slice(0, Number(pic.limit) || 6);
+    }
     const isFs = Boolean(document.fullscreenElement);
 
     const cardsHtml = shownItems
       .map((item, idx) => {
+        const displayNum = isPaged ? pic.pageIdx * Number(pic.limit) + idx + 1 : idx + 1;
         const isRev = pic.revealed.has(item.id);
         const svgHtml = svgApi
           ? svgApi.getVocabSvg(item.zh, item.posLabel, item.ja)
@@ -1275,7 +1293,7 @@
         return `
           <article class="pic-card ${isRev ? "is-revealed" : ""}" data-pic-id="${escHtml(item.id)}" data-pic-zh="${escHtml(item.zh)}">
             <div class="pic-card-top">
-              <span class="pic-num-tag">L${L.meta.num} #${idx + 1}</span>
+              <span class="pic-num-tag">L${L.meta.num} #${displayNum}</span>
               ${
                 isRev || pic.showPosHint
                   ? `<span class="pos-badge ${escHtml(item.posCls)}">${escHtml(item.posLabel)}</span>`
@@ -1319,6 +1337,8 @@
           </select>
 
           <select id="sel-pic-limit" aria-label="表示枚数">
+            <option value="1" ${pic.limit === "1" ? "selected" : ""}>表示数：1枚（大きく1枚ずつ）</option>
+            <option value="2" ${pic.limit === "2" ? "selected" : ""}>表示数：2枚（大きく2枚ずつ）</option>
             <option value="4" ${pic.limit === "4" ? "selected" : ""}>表示数：4枚</option>
             <option value="6" ${pic.limit === "6" ? "selected" : ""}>表示数：6枚</option>
             <option value="all" ${pic.limit === "all" ? "selected" : ""}>表示数：すべて（${totalMatching}枚）</option>
@@ -1338,8 +1358,19 @@
 
         ${
           shownItems.length
-            ? `<div class="picture-grid ${pic.limit === "4" ? "cols-2" : ""}">${cardsHtml}</div>`
+            ? `<div class="picture-grid ${isSingle ? "single-mode" : isPair ? "pair-mode" : pic.limit === "4" ? "cols-2" : ""}">${cardsHtml}</div>`
             : `<p style="text-align:center;color:var(--text-muted);padding:32px 10px;">この条件に一致する重要単語がありません。「重要単語（すべて）」に切り替えてください。</p>`
+        }
+
+        ${
+          isPaged && totalMatching > 0
+            ? `<div class="pic-single-nav" id="pic-single-nav">
+                <button type="button" class="btn btn-primary" id="btn-pic-prev">◀ 前の絵</button>
+                <span class="pic-single-counter" id="pic-single-counter">${rangeText}</span>
+                <button type="button" class="btn btn-primary" id="btn-pic-next">次の絵 ▶</button>
+                <span class="pic-single-keyhint">⌨️ ← / → で切替・Space で表示</span>
+              </div>`
+            : ""
         }
       </div>
     `;
@@ -1360,11 +1391,23 @@
 
     panel.querySelector("#sel-pic-filter")?.addEventListener("change", (e) => {
       pic.posFilter = e.target.value;
+      pic.pageIdx = 0;
       renderPicturesTab();
     });
 
     panel.querySelector("#sel-pic-limit")?.addEventListener("change", (e) => {
       pic.limit = e.target.value;
+      pic.pageIdx = 0;
+      renderPicturesTab();
+    });
+
+    panel.querySelector("#btn-pic-prev")?.addEventListener("click", () => {
+      pic.pageIdx--;
+      renderPicturesTab();
+    });
+
+    panel.querySelector("#btn-pic-next")?.addEventListener("click", () => {
+      pic.pageIdx++;
       renderPicturesTab();
     });
 
@@ -1375,6 +1418,7 @@
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
       pic.order = arr;
+      pic.pageIdx = 0;
       renderPicturesTab();
       showToast("🔀 絵カードの順番をならべかえました");
     });
@@ -1959,6 +2003,7 @@
     state.revealedDrillIds.clear();
     state.battle.phase = "setup";
     state.pictures.order = null;
+    state.pictures.pageIdx = 0;
     state.pictures.revealed.clear();
     state.pictures.posFilter = "all";
     state.quiz = null;
@@ -1988,6 +2033,35 @@
 
     document.addEventListener("fullscreenchange", () => {
       if (state.activeTab === "pictures") renderPicturesTab();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (state.activeTab !== "pictures") return;
+      if (state.pictures.limit !== "1" && state.pictures.limit !== "2") return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        state.pictures.pageIdx--;
+        renderPicturesTab();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        state.pictures.pageIdx++;
+        renderPicturesTab();
+      } else if (e.key === " ") {
+        e.preventDefault();
+        const cards = Array.from(document.querySelectorAll("#panel-pictures .pic-card"));
+        if (!cards.length) return;
+        const allRev = cards.every((c) => state.pictures.revealed.has(c.dataset.picId));
+        if (allRev) {
+          cards.forEach((c) => state.pictures.revealed.delete(c.dataset.picId));
+        } else {
+          cards.forEach((c) => state.pictures.revealed.add(c.dataset.picId));
+          if (cards.length === 1 && state.pictures.speakOnTap) {
+            VOICE?.speakZh(cleanWordForSpeech(cards[0].dataset.picZh));
+          }
+        }
+        renderPicturesTab();
+      }
     });
 
     // Speed buttons
